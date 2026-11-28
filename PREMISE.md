@@ -1,36 +1,32 @@
-# PREMISE.md — Giả định và thay đổi so với LAB-4
+# PREMISE.md — Giả định và quyết định của LAB-5
 
-> Phạm vi file này: chỉ ghi những gì **LAB-5 tự thêm/tự chốt khi phá backlog**, khác với bản thiết
-> kế LAB-4 đã nộp (`yuki-lab2-prototype/specs/`). Mọi giả định LAB-4 đã kế thừa sẵn (ví dụ
-> `ADR-0001` hướng A, `AS-01`, `AS-02`, các dòng ở `trang-thai-quyet-dinh.md` §3/§4) đã có chỗ ghi
-> riêng ở đúng tài liệu LAB-4 — **không lặp lại ở đây**. Ba phần dưới đối chiếu lần cuối với
-> `yuki-lab2-prototype/specs/00-truy-vet/trang-thai-quyet-dinh.md` §4 (giả định LAB-4 tự chốt) và
-> §5 (câu hỏi mới phát sinh ở LAB-4) — dòng nào trùng đã bị loại.
+> Chỉ ghi những gì LAB-5 tự thêm/tự chốt khi phá backlog, khác với LAB-4 — không lặp giả định
+> LAB-4 đã có sẵn (`ADR-0001`, `AS-01`, `AS-02`...), xem trực tiếp `trang-thai-quyet-dinh.md` §3/§4.
 
 ---
 
-## 1 · Spec thêm/bỏ/sửa so với LAB-4
+## 1 · Spec sửa/thêm so với LAB-4
 
-| Spec (mã/file) | Thêm/Bỏ/Sửa | Trước → sau | Vì sao | Issue bị ảnh hưởng |
-|---|---|---|---|---|
-| `specs/05-screen-spec/scr-d4-03-xep-hang-va-kiem-chung.md` mục D-0 | Sửa | Trước: câu D-0 ghi "mọi lần chặn đều ghi lịch sử", nhưng luồng xử lý thật chỉ 2/4 nhánh chặn gọi được hàm ghi lịch sử (`recordAttempt`) — 2 nhánh còn lại `return` sớm trước khi tới bước ghi → Sau: **giữ nguyên câu D-0**, sửa luồng xử lý: chuyển bước gọi `recordAttempt` lên trước mọi nhánh `return`, để cả 4 nhánh chặn đều ghi lịch sử | Chỗ hở phát hiện khi break task issue `#14` (`task-breakdown.md` Phần 4). Chọn sửa luồng thay vì hạ chuẩn câu D-0 vì `[RFP tr.17]` đòi mỗi bước ghi đủ ポリシー有効版・アクター・日時・ルールバージョン・correlationID để truy vết — bỏ ghi 2/4 nhánh chặn là lỗ hổng audit, rủi ro cao hơn việc sửa lại luồng code | `#14` |
-| `specs/05-screen-spec/scr-d4-05-xac-nhan-giao-hang.md` (bước ghi POD, trường 位置情報) | Sửa (treo — gắn cờ, chưa code lại) | Trước: `位置情報` (vị trí giao hàng) là trường tuỳ chọn trong thiết kế hiện tại → Sau: giữ tuỳ chọn ở issue `#16` cho bản backlog này, nhưng ghi nhận rõ đây là **sai lệch chưa sửa** so với yêu cầu RFP, cần khách/PL xác nhận lại trước khi coi là Definition of Done cuối cùng | `FR-OUT-06 [RFP tr.30]` liệt vị trí giao hàng là một trong bốn khoá bằng chứng POD **bắt buộc**, nhưng screen spec LAB-4 lại để trường này tuỳ chọn — ràng buộc RFP bị bỏ sót khi viết màn, phát hiện khi break backlog (`task-breakdown.md` Phần 4) | `#16` |
-| `specs/01-kien-truc/kien-truc-he-thong.md` §6 (bảng "Một giao dịch?") + §7 (chống gửi lại) | Thêm | Trước: `[TBD]` — không có hướng xử lý nguyên tử/chống gửi lại cho ba màn `SCR-D1-03`/`SCR-D4-01`/`SCR-D4-03` → Sau: thêm yêu cầu kỹ thuật cụ thể — bọc giao dịch nguyên tử cho cả ba luồng ghi hai bước, bổ sung `requestKey` chống gửi lại cho `SCR-D4-01`, gộp chung một issue | Nợ kỹ thuật đã được LAB-4 tự nhận diện (`[TBD]` lặp ở cả ba màn) nhưng chưa có hướng giải quyết; LAB-5 gộp thành một yêu cầu kỹ thuật cụ thể khi break backlog — `estimate.md` Phần 5 cũng xác nhận đây là "hạng mục phát sinh từ review kiến trúc LAB-4, chưa tồn tại ở giai đoạn LAB-1" | `#23` |
-| `specs/05-screen-spec/scr-d5-01-lap-tuyen-va-cong-bo.md` vùng E, cột 拒否理由 (E-7) | Thêm (gắn cờ, cần thiết kế thêm trước khi code) | Trước: màn hứa hẹn hiển thị lý do đơn chưa được gán tuyến, nhưng bảng `allocation_block` hiện chỉ ghi lý do loại một **lô** ra khỏi phân bổ, không ghi lý do một **đơn** đã phân bổ nhưng chưa xếp được vào tuyến nào → Sau: chưa xác định nguồn dữ liệu mới (mở rộng `allocation_block` hay bảng riêng) — giữ nguyên trạng thái "cần thiết kế trước khi code" ở issue `#20`, không tự bịa cấu trúc bảng | Chỗ hở phát hiện khi break task `#20` — màn hứa một dữ liệu mà mô hình dữ liệu hiện có (`Database Design.xlsx`) chưa có cột/bảng tương ứng (`task-breakdown.md` Phần 4) | `#20` |
-
-## 2 · Giả định bổ sung
-
-| Giả định | Chỗ spec/RFP để ngỏ | Ảnh hưởng tới issue/estimate |
-|---|---|---|
-| Phần việc theo `ADR-0001` (sinh hai `inventory_unit` + hai dòng `inventory_status_history` khi một dòng kiểm vừa có nhận vừa có tạm giữ) được tách **RIÊNG** thành issue `#24` (X.3), không gộp vào issue `#8` (1.1) và không chờ khách phê duyệt `ADR-0001` mới đưa vào backlog | `ADR-0001` còn ở trạng thái `提案` (PL tạm chốt 2026-11-07, xem `trang-thai-quyet-dinh.md` §4) — khách hàng Yuki **chưa phê duyệt** bất kỳ hướng nào trong ba hướng A/B/C | `#24` (1 SWP/4 giờ, `estimate.md` Phần 4) tách khỏi `#8` (3 SWP, đã Done) — nếu khách chọn hướng khác hướng A, chỉ cần mở lại `#24`, không phải mở lại `#8` đã hoàn thành (`progress-report.md` Phần 4, dòng rủi ro thứ ba, cũng ghi nhận lại điểm này) |
-| Sáu màn gánh mã ưu tiên P0 của LAB-1 (`SCR-D2-03`, `SCR-D4-04`, `SCR-D4-06`, `SCR-D6-02`, `SCR-D7-02`, `SCR-D8-02`) **không** đưa vào backlog LAB-5, dù mang độ ưu tiên P0 trong `ma-tran-truy-vet.md` | Đề bài LAB-5 chỉ nói lấy nguồn "từ bộ wireframe/architecture/detail design LAB-4" — không nói rõ phải phủ hết mọi màn P0 của toàn hệ thống LAB-1 hay chỉ 6 màn cốt lõi đã có thiết kế LAB-4; sáu màn trên **chưa có screen spec LAB-4 nào** | Không có issue nào cho sáu màn này trên Project (0/24 issue hiện có); nếu khách/PL yêu cầu bổ sung, phải mở epic mới sau khi có thiết kế LAB-4 cho các màn đó — hiện chưa có cơ sở để ước lượng SWP |
-| **Đội hình giả định: 3 dev + 1.5 QA** cho toàn bộ backlog LAB-5 | Đã tìm khắp cả đề bài LAB-5 và `plan.md`/các phase file (`plans/261124-lab5-task-breakdown-plan/`) — **không có chỗ nào chốt sẵn số dev/QA**. Đã mở lại `Effort Estimation.xlsx` (LAB-1): sheet `Project Organization Structure` chỉ là ảnh logo Sun* (placeholder rỗng), và mục `3-1. Overall Assumptions` ghi thẳng *"スケジュールは本見積りの対象外でございます。総工数 47.35人月に対する期間および要員配置は、体制確定後に **05_Resource plan** にて別途ご提示いたします"* — tức LAB-1 **cố ý không** cho số người/lịch trình, file `05_Resource plan` được hứa riêng không tồn tại trong bộ deliverable. Vì vậy **3 dev + 1.5 QA là số PL tự chọn** (đã thử qua 4 dev+2 QA và 3 dev+1 QA trước khi chốt mức này — xem lại lịch sử commit), không suy ra được từ LAB-1 hay đề bài | Dùng để tính năng lực/sprint: 3 dev × 5 ngày × 7 giờ = **105 giờ dev/tuần**, 1.5 QA × 5 × 7 = **52.5 giờ QA/tuần** (hệ số giờ/ngày theo đúng quy ước LAB-1, `Appendix` dòng 13–14: 20 ngày công/tháng, 7 giờ/ngày; giờ QA ước theo tỷ lệ QA:dev của LAB-1 ở `00_Summary` — 9.36 MM QA : 22.14 MM Backend+Frontend ≈ 42%). Soát từng sprint: Sprint 1 (25 SWP/100h dev, ~42h QA) — dev 95%, QA 81%. Sprint 2 (7 SWP/28h dev, ~12h QA) — cả hai dư nhiều. Sprint 3 (28 SWP/112h dev, ~47h QA) — QA 90% (đủ), dev vượt nhẹ **7 giờ** (~107%, chưa tới 1/3 ngày công của cả 3 dev) — quá nhỏ để cần thêm cả một sprint 7 ngày, chấp nhận tràn nhẹ. **Kết luận: giữ nguyên 3 sprint, không cần thêm Sprint 4** — khác với phép thử 3 dev + 1 QA (QA giảm còn 35 giờ/tuần, vượt tải rõ ở cả Sprint 1 lẫn Sprint 3, khi đó mới cần tính thêm sprint đệm) |
-
-## 3 · Hướng đã chốt
-
-| Vấn đề | Các phương án ở LAB-4 | Phương án chốt | Vì sao |
+| Mục | Sửa/thêm | So với LAB-4 | Issue |
 |---|---|---|---|
-| Tách epic riêng hay gộp ràng buộc giới hạn giờ lái xe (`FR-SCH-02`) vào epic `SCR-D5-01` (`/routes`) | `specs/02-adr/README.md` xếp ADR giờ lái xe vào nhóm "viết cùng màn `/routes`" (ngụ ý gộp); `specs/01-kien-truc/kien-truc-he-thong.md` §9 dòng 3 lại liệt `FR-SCH-02` như một khoảng cách **tầm kiến trúc** tách biệt (ngụ ý tách riêng) — hai nguồn LAB-4 nói khác giọng nhau | Tách thành **Epic riêng** (`#7`), không gộp vào Epic `#6` | `plan.md` quyết định #3: đề bài LAB-5 đòi ràng buộc này phải "ảnh hưởng tách bạch" tới việc break task/ước lượng effort; kiến trúc §9 liệt nó ở tầm hệ thống (bảng `route` chưa có cột `rule_version`); effort khác hẳn CRUD thường của `/routes` (cần nguồn luật lao động ngoài hệ thống); rủi ro pháp lý nếu suy diễn sai ngưỡng giờ cao hơn hẳn rủi ro UI thường, và bị chặn bởi `Q&A No.10` chưa trả lời — tách riêng để không làm chậm toàn bộ Epic `#6` trong lúc chờ khách |
-| Độ hạt chia issue: một issue dừng ở mức nào — một vùng-chữ-cái, một bước sequence, một API endpoint, hay một cụm chức năng trong một màn? | Screen spec LAB-4 (mục ①Layout) nhóm nhiều vùng A/B/C... thành một luồng nghiệp vụ nhưng không tự quy định mức hạt backlog; `Detail Design.xlsx` (sheet `Seq`) lại chia theo bước tuần tự mịn hơn nhiều, đủ để chẻ issue tới từng bước nếu muốn | Độ hạt **THÔ** — một issue = một cụm chức năng cố kết, theo đúng cách nhóm vùng của ①Layout; không chẻ xuống một vùng/một bước sequence/một API endpoint | `plan.md` quyết định #1: đòn bẩy lớn nhất để kịp deadline 2026-11-29; giữ tổng issue trong dải mục tiêu 20–35 (thực tế 24 — 7 epic + 17 issue con, `task-breakdown.md` Phần 1) |
-| `SCR-D1-01` (入荷予約管理) tách thành issue/epic riêng theo đúng cách `ma-tran-truy-vet.md` liệt là một mã màn độc lập, hay gộp theo cách screen spec LAB-4 đã gộp chung trang `/inbound`? | `ma-tran-truy-vet.md` §1/§2 liệt `SCR-D1-01` là một mã màn riêng; `scr-d1-02-nhap-kiem-pham.md` lại gộp hẳn phần "tạo mới" của `SCR-D1-01` vào trang `/inbound` (nút `B-8`, overlay `H`) — hai tài liệu LAB-4 không khớp mức độ độc lập của màn này | Gộp phần "tạo mới" vào issue `#9` (1.2, cùng Epic `#1`); tách riêng issue `#10` (1.3) chỉ cho phần "sửa/huỷ/lọc lịch hẹn" chưa có thiết kế | `plan.md` quyết định #5 + `phase-01-nhanh-b-khao-sat-va-pha-backlog.md` Key Insight: phần "tạo mới" đã có thiết kế trọn vẹn ngay trong `SCR-D1-02` (cùng trang, cùng PR thật sẽ sửa); phần "sửa/huỷ/lọc" chưa có cả thiết kế lẫn mã nên không thể gộp chung loại "thi công bình thường" — tách để không ước lượng sai effort |
-| Quy ước trích dẫn nguồn cho 6 file nộp LAB-5 — giữ nguyên 6 nhãn nguồn phức tạp của LAB-4 hay rút gọn? | `specs/00-truy-vet/quy-tac-dat-ma.md` định nghĩa 6 nhãn nguồn khác nhau (RFP gốc, đề xuất PL, giả định LAB-2...) cộng 3 dấu trạng thái, dùng xuyên suốt `specs/05-screen-spec/*.md` | Rút gọn còn một khuôn `[RFP tr.N · MÃ]`, bỏ bớt 6 nhãn nguồn phức tạp của LAB-4 | `plan.md` quyết định #8: 6 file LAB-5 không phải tài liệu thiết kế chi tiết như LAB-4, giữ nguyên 6 nhãn sẽ tốn thời gian không cần thiết trong 5 ngày còn lại tới hạn 2026-11-29; áp dụng nhất quán xuyên `task-breakdown.md`/`estimate.md`/`progress-report.md` |
+| `SCR-D4-03` mục D-0 (ghi lịch sử khi bị chặn) | Sửa luồng: ghi lịch sử ở cả 4 nhánh chặn | LAB-4 chỉ ghi 2/4 nhánh, câu mô tả nói sai thực tế | `#14` |
+| `SCR-D4-05` trường vị trí giao hàng (位置情報) | Giữ tuỳ chọn, gắn cờ sai lệch | LAB-4 để tuỳ chọn dù RFP (`FR-OUT-06`) bắt buộc | `#16` |
+| Giao dịch nguyên tử + chống gửi lại (`SCR-D1-03`/`D4-01`/`D4-03`) | Thêm yêu cầu: bọc giao dịch, thêm `requestKey` cho `D4-01` | LAB-4 chỉ đánh dấu `[TBD]`, chưa có hướng xử lý | `#23` |
+| `SCR-D5-01` vùng E (lý do đơn chưa gán tuyến) | Giữ "cần thiết kế thêm" | LAB-4 hứa hiển thị nhưng DB chưa có chỗ lưu dữ liệu này | `#20` |
+
+## 2 · Giả định LAB-5 tự chốt
+
+| Giả định | Ảnh hưởng | So với LAB-4/LAB-1 |
+|---|---|---|
+| `ADR-0001` tách riêng thành issue `#24`, không gộp vào `#8` | Khách đổi hướng thì chỉ sửa lại `#24` | `ADR-0001` còn ở trạng thái Proposed, khách chưa duyệt |
+| 6 màn P0 khác của LAB-1 không đưa vào backlog | 0 issue cho các màn này | Chưa có screen spec LAB-4 |
+| Đội hình giả định: **3 dev + 1.5 QA** | Dùng tính năng lực/sprint — xác nhận 3 sprint hiện tại là đủ | LAB-1 không cho số thật (file `05_Resource plan` chưa có) |
+
+## 3 · Hướng đã chốt khi break task
+
+| Vấn đề | Chốt | So với LAB-4 |
+|---|---|---|
+| `FR-SCH-02` (giờ lái xe) gộp hay tách epic | **Tách epic riêng** (`#7`) | LAB-4 nói hai hướng khác nhau (ADR xếp gộp `/routes`, kiến trúc xếp tầm hệ thống) |
+| Độ hạt chia issue | **Thô** — 1 issue = 1 cụm chức năng | LAB-4 chỉ nhóm theo vùng màn, không quy định mức hạt backlog |
+| `SCR-D1-01` tách hay gộp vào `SCR-D1-02` | Gộp phần tạo mới vào `#9`, tách phần sửa/huỷ thành `#10` | LAB-4 gộp chung 1 trang nhưng ma trận truy vết liệt là 2 màn riêng |
+| Nhãn nguồn trích dẫn trong 6 file LAB-5 | Rút gọn còn `[RFP tr.N · Mã]` | LAB-4 dùng 6 nhãn nguồn + 3 dấu trạng thái phức tạp hơn |
