@@ -47,12 +47,12 @@ Point=0/Giờ=0 theo lý do ở Phần 2, nên không cộng vào tổng dưới
 
 | Epic | Số issue (con) | Tổng SWP | Tổng giờ | Ghi chú |
 |---|---|---|---|---|
-| 1 — SCR-D1-02 入荷検品・受入登録 | 3 | 7 | 28 | — |
-| 2 — SCR-D1-03 隔離品一覧・処分判定 | 1 | 3 | 12 | — |
-| 3 — SCR-D4-01 受注登録・引当 | 2 | 5 | 20 | — |
-| 4 — SCR-D4-03 ピッキング・積込検証 | 2 | 5 | 20 | — |
-| 5 — SCR-D4-05 配送確認（POD） | 2 | 8 | 32 | — |
-| 6 — SCR-D5-01 ルート計画・公開 | 3 | 10 | 40 | — |
+| 1 — SCR-D1-02 入荷検品・受入登録 (Nhập kiểm phẩm, nhập hàng) | 3 | 7 | 28 | — |
+| 2 — SCR-D1-03 隔離品一覧・処分判定 (Cách ly và phán quyết) | 1 | 3 | 12 | — |
+| 3 — SCR-D4-01 受注登録・引当 (Đặt hàng và phân bổ) | 2 | 5 | 20 | — |
+| 4 — SCR-D4-03 ピッキング・積込検証 (Xếp hàng và kiểm chứng) | 2 | 5 | 20 | — |
+| 5 — SCR-D4-05 配送確認（POD） (Xác nhận giao hàng) | 2 | 8 | 32 | — |
+| 6 — SCR-D5-01 ルート計画・公開 (Lập tuyến và công bố) | 3 | 10 | 40 | — |
 | 7 — FR-SCH-02 Giới hạn giờ lái xe | 1 | 8 | 32 | Epic riêng theo quyết định #3 (`plan.md`) vì đây là khoảng cách tầm kiến trúc, không chỉ một màn. Chỉ 1 issue nhưng điểm đã ở mức trần (S3×C3=8) — effort/issue cao hơn hẳn Scope tương đương vì vừa đổi schema (`rule_version`) vừa có ràng buộc pháp lý ngoài hệ thống |
 | Cross-epic (X.1/X.2/X.3) | 3 | 14 | 56 | X.1 (RBAC xuyên 6 màn, 8 SWP) bị PL nâng điểm — xem Phần 2; X.2 (giao dịch nguyên tử, ảnh hưởng 3 màn, 5 SWP) cũng bị PL nâng; X.3 (sinh hai `inventory_unit`, 1 SWP) giữ nguyên, phạm vi hẹp vì cố ý tách khỏi issue 1.1 để chờ `ADR-0001` được khách duyệt |
 | **TỔNG** | **17** | **60** | **240** | 7 issue Epic không cộng điểm (Point=0/Giờ=0) — xem Phần 2 và Phần 1 (báo cáo HTML) |
@@ -74,12 +74,12 @@ người-ngày → giờ theo đúng ghi chú của chính file LAB-1 ("1 MD = 7
 
 | Epic (LAB-5) | LAB-1 (giờ, quy đổi 1 MD=7h) | LAB-5 (giờ) | Chênh | Vì sao |
 |---|---|---|---|---|
-| 1 — SCR-D1-02 | 161.5 (US-01 入荷予約管理 + US-02 入荷検品・受入登録 + US-03 ロット・在庫単位の自動生成, `01_Server` dòng 13–15) | 28 | −133.5 | LAB-1 cộng cả Implement+FixBug(hệ số 0.3)+UnitTest(hệ số 0.7)+Design UI/UX cho 3 tính năng gộp (đặt lịch hẹn, kiểm hàng, sinh lô/tồn kho tự động); LAB-5 SWP→giờ là ước **thô một cục** cho cả issue, không tách hệ số test/fixbug/design riêng như LAB-1 — hai cột không cùng "đơn vị việc" |
-| 2 — SCR-D1-03 | 79.5 (US-04 不合格品の自動隔離 + US-05 隔離品一覧・disposition確定, dòng 16–17; **chưa gồm** 60h máy trạng thái tồn kho dùng chung US-06, vì thuộc 4 tính năng khác nhau) | 12 | −67.5 | Cùng lý do Phần 1; thêm: LAB-1 tách riêng một "máy trạng thái tồn kho" (cách ly→tạm giữ→giải phóng/huỷ) tái dùng bởi 4 user story, LAB-5 gộp thẳng logic này vào issue 2.1, không tách dòng riêng |
-| 3 — SCR-D4-01 | 127.5 (US-13 受注登録・一覧 + US-14 在庫引当 NC-D3-01 6段階除外, dòng 25–26) | 20 | −107.5 | Cùng lý do Phần 1 |
-| 4 — SCR-D4-03 | 147.5 (US-15 ピッキングタスク編成 + US-16 ピッキング・積込検証 + US-17 出荷前チェック記録, dòng 27–29) | 20 | −127.5 | Cùng lý do Phần 1 |
-| 5 — SCR-D4-05 | 62 (chỉ US-18 POD取得, dòng 30; LAB-1 **không có dòng** cho hàng đợi bằng chứng ngoại tuyến) | 32 | −30 (so được) + phần 5.2 không so được | LAB-1 chỉ ước phần POD cơ bản ngay lúc giao hàng; "hàng đợi bằng chứng ngoại tuyến tối đa 8 giờ, mã hoá" (issue 5.2, `NFR-AVL-02`) là yêu cầu được làm rõ muộn hơn ở kiến trúc LAB-4, không tồn tại trong scope LAB-1 — không có số LAB-1 cho riêng phần này |
-| 6 — SCR-D5-01 | 122 (US-20 ルート作成・休息ポイント挿入 IF-MAP-01 + US-22 ルート公開・版管理, dòng 32–33; **chưa gồm** US-21 vì dòng đó khớp Epic 7) | 40 | −82 | Cùng lý do Phần 1; LAB-1 gộp "tạo tuyến" và "tích hợp bản đồ IF-MAP-01" làm một dòng, LAB-5 tách issue 6.2 riêng vì còn chờ chọn nhà cung cấp bản đồ (Q&A No.7); issue 6.3 (hiện lý do chưa gán tuyến) không có dòng LAB-1 tương ứng |
+| 1 — SCR-D1-02 (入荷検品・受入登録 — Nhập kiểm phẩm, nhập hàng) | 161.5 (US-01 入荷予約管理 + US-02 入荷検品・受入登録 + US-03 ロット・在庫単位の自動生成, `01_Server` dòng 13–15) | 28 | −133.5 | LAB-1 cộng cả Implement+FixBug(hệ số 0.3)+UnitTest(hệ số 0.7)+Design UI/UX cho 3 tính năng gộp (đặt lịch hẹn, kiểm hàng, sinh lô/tồn kho tự động); LAB-5 SWP→giờ là ước **thô một cục** cho cả issue, không tách hệ số test/fixbug/design riêng như LAB-1 — hai cột không cùng "đơn vị việc" |
+| 2 — SCR-D1-03 (隔離品一覧・処分判定 — Cách ly và phán quyết) | 79.5 (US-04 不合格品の自動隔離 + US-05 隔離品一覧・disposition確定, dòng 16–17; **chưa gồm** 60h máy trạng thái tồn kho dùng chung US-06, vì thuộc 4 tính năng khác nhau) | 12 | −67.5 | Cùng lý do Phần 1; thêm: LAB-1 tách riêng một "máy trạng thái tồn kho" (cách ly→tạm giữ→giải phóng/huỷ) tái dùng bởi 4 user story, LAB-5 gộp thẳng logic này vào issue 2.1, không tách dòng riêng |
+| 3 — SCR-D4-01 (受注登録・引当 — Đặt hàng và phân bổ) | 127.5 (US-13 受注登録・一覧 + US-14 在庫引当 NC-D3-01 6段階除外, dòng 25–26) | 20 | −107.5 | Cùng lý do Phần 1 |
+| 4 — SCR-D4-03 (ピッキング・積込検証 — Xếp hàng và kiểm chứng) | 147.5 (US-15 ピッキングタスク編成 + US-16 ピッキング・積込検証 + US-17 出荷前チェック記録, dòng 27–29) | 20 | −127.5 | Cùng lý do Phần 1 |
+| 5 — SCR-D4-05 (配送確認（POD）— Xác nhận giao hàng) | 62 (chỉ US-18 POD取得, dòng 30; LAB-1 **không có dòng** cho hàng đợi bằng chứng ngoại tuyến) | 32 | −30 (so được) + phần 5.2 không so được | LAB-1 chỉ ước phần POD cơ bản ngay lúc giao hàng; "hàng đợi bằng chứng ngoại tuyến tối đa 8 giờ, mã hoá" (issue 5.2, `NFR-AVL-02`) là yêu cầu được làm rõ muộn hơn ở kiến trúc LAB-4, không tồn tại trong scope LAB-1 — không có số LAB-1 cho riêng phần này |
+| 6 — SCR-D5-01 (ルート計画・公開 — Lập tuyến và công bố) | 122 (US-20 ルート作成・休息ポイント挿入 IF-MAP-01 + US-22 ルート公開・版管理, dòng 32–33; **chưa gồm** US-21 vì dòng đó khớp Epic 7) | 40 | −82 | Cùng lý do Phần 1; LAB-1 gộp "tạo tuyến" và "tích hợp bản đồ IF-MAP-01" làm một dòng, LAB-5 tách issue 6.2 riêng vì còn chờ chọn nhà cung cấp bản đồ (Q&A No.7); issue 6.3 (hiện lý do chưa gán tuyến) không có dòng LAB-1 tương ứng |
 | 7 — FR-SCH-02 | 28 (US-21 拘束時間遵守チェック・ハードストップ, dòng 34) | 32 | **+4** | **Trường hợp duy nhất LAB-5 ước CAO HƠN LAB-1.** LAB-1 chỉ tính phần "kiểm tuân thủ, chặn cứng" (hard-stop); LAB-5 issue 7.1 gộp thêm mô hình `rule_version` (đổi schema), chèn điểm nghỉ khi lái liên tục >4 giờ, và hiển thị đúng khoảng giờ vi phạm — phạm vi rộng hơn rõ rệt. Đúng như lo ngại nêu ở quyết định #3 (`plan.md`): tách epic riêng cho ràng buộc này làm **lộ ra effort bị ẩn** trong ước lượng rough ban đầu của LAB-1 |
 | X.1 — RBAC xuyên 6 màn | 63.5 (US-42 ロール・権限管理 8 vai trò, dòng 53) — **nhưng LAB-1 minh thị loại trừ** phần "phân tách theo kho/khu vực" (`00_Summary` mục 2 "Out of Scope" dòng 49: "拠点・地域単位の行レベルアクセス制御") | 32 | Không so trực tiếp được | LAB-1 chỉ ước RBAC theo **vai trò** (role-based); LAB-5 X.1 đòi CẢ vai trò lẫn phân tách dữ liệu theo kho/khu vực (row-level) — phần khó nhất của X.1 không nằm trong 63.5 giờ của LAB-1. Hai số không cùng phạm vi, chỉ nêu để tham khảo |
 | X.2 — giao dịch nguyên tử xuyên 3 màn | Không tìm thấy hạng mục LAB-1 tương ứng | 20 | — | Hạng mục kỹ thuật phát sinh từ review kiến trúc LAB-4 (`kien-truc-he-thong.md` §6/§7: cột "Một giao dịch?"/"Chống gửi lại"), chưa tồn tại ở giai đoạn presales LAB-1 — xem `PREMISE.md` |

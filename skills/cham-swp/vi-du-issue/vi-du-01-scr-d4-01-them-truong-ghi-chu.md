@@ -1,4 +1,4 @@
-# Thêm ghi chú phạm vi vai trên form đăng ký đơn hàng (SCR-D4-01, vùng B)
+# Thêm ghi chú phạm vi vai trên form đăng ký đơn hàng (SCR-D4-01 受注登録・引当 — Đặt hàng và phân bổ, vùng B)
 
 Một phần một màn — chỉ thêm một dòng text tĩnh (ghi chú phạm vi vai, B-5) vào form đã có sẵn ở
 `/orders`. Không đổi API-ORD-01, không đổi API-ALC-01, không đụng màn nào khác.

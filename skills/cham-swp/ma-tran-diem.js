@@ -14,8 +14,8 @@ const SCOPE_LEVELS = {
       "Chỉnh một vùng, một trường, hoặc một ghi chú trong MỘT màn đã có — không đụng luồng ghi " +
       "(API) và không đụng màn khác.",
     viDuThat:
-      "SCR-D4-01 vùng B-5 'Ghi chú phạm vi vai' — thêm một dòng ghi chú tĩnh trên form đã có, " +
-      "không đổi API-ORD-01/API-ALC-01.",
+      "SCR-D4-01 (受注登録・引当 — Đặt hàng và phân bổ) vùng B-5 'Ghi chú phạm vi vai' — thêm " +
+      "một dòng ghi chú tĩnh trên form đã có, không đổi API-ORD-01/API-ALC-01.",
   },
   S2: {
     ma: "S2",
@@ -24,8 +24,9 @@ const SCOPE_LEVELS = {
       "Dựng/sửa trọn một màn (mọi vùng A-F), hoặc trọn một luồng ghi xuyên suốt (form → API → " +
       "phản hồi) — nhưng không lan sang màn khác hay tầng kiến trúc chung.",
     viDuThat:
-      "SCR-D1-02 入荷検品・受入登録 — trọn luồng B-8/overlay H đăng ký lịch hẹn mới + kiểm từng " +
-      "dòng hàng + ghi 3 loại số lượng, nằm gọn trong một trang /inbound.",
+      "SCR-D1-02 (入荷検品・受入登録 — Nhập kiểm phẩm, nhập hàng) — trọn luồng B-8/overlay H " +
+      "đăng ký lịch hẹn mới + kiểm từng dòng hàng + ghi 3 loại số lượng, nằm gọn trong một trang " +
+      "/inbound.",
   },
   S3: {
     ma: "S3",
@@ -48,8 +49,9 @@ const COMPLEXITY_LEVELS = {
       "Tạo/sửa/xoá/hiển thị dữ liệu với validate cơ bản (bắt buộc, kiểu dữ liệu, khoảng giá trị) " +
       "— không có chuỗi quyết định nhiều bước, không có nguồn ngoài hệ thống.",
     viDuThat:
-      "SCR-D4-01 B-0..B-3 — chọn khách hàng, chọn SKU, nhập số lượng, nhập ngày giao mong muốn: " +
-      "bốn trường input + validate required/min, không có rule loại trừ nào ở bước nhập.",
+      "SCR-D4-01 (受注登録・引当 — Đặt hàng và phân bổ) B-0..B-3 — chọn khách hàng, chọn SKU, " +
+      "nhập số lượng, nhập ngày giao mong muốn: bốn trường input + validate required/min, không " +
+      "có rule loại trừ nào ở bước nhập.",
   },
   C2: {
     ma: "C2",
@@ -58,8 +60,9 @@ const COMPLEXITY_LEVELS = {
       "Một chuỗi điều kiện/quyết định nhiều bước, thứ tự áp dụng CỐ ĐỊNH và không được đảo " +
       "(đổi thứ tự là sai luật), nhưng toàn bộ dữ liệu cần đều có sẵn trong hệ thống.",
     viDuThat:
-      "SCR-D4-01 — thứ tự 6 bước loại trừ phân bổ (RFP tr.26): quá hạn use-by → lệch dải nhiệt " +
-      "→ đang cách ly → vi phạm delivery window → vi phạm cấm đảo ngược ngày → FEFO/FIFO.",
+      "SCR-D4-01 (受注登録・引当 — Đặt hàng và phân bổ) — thứ tự 6 bước loại trừ phân bổ (RFP " +
+      "tr.26): quá hạn use-by → lệch dải nhiệt → đang cách ly → vi phạm delivery window → vi " +
+      "phạm cấm đảo ngược ngày → FEFO/FIFO.",
   },
   C3: {
     ma: "C3",

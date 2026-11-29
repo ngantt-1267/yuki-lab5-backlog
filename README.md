@@ -66,13 +66,13 @@ truy cập cho giảng viên chấm bài; người chấm cần quyền riêng n
 
 | Spec (mã/file LAB-4, hoặc dòng PREMISE) | Epic trên Project | Ghi chú |
 |---|---|---|
-| `specs/05-screen-spec/scr-d1-02-nhap-kiem-pham.md` (gộp phần tạo mới của `SCR-D1-01`) | `#1` — SCR-D1-02 入荷検品・受入登録 | 3 issue con (`#8`/`#9`/`#10`) vì gộp 3 luồng khác mức sẵn sàng thiết kế |
-| `specs/05-screen-spec/scr-d1-03-cach-ly-phan-quyet.md` | `#2` — SCR-D1-03 隔離品一覧・処分判定 | 1 issue con (`#11`) |
-| `specs/05-screen-spec/scr-d4-01-dat-hang-va-phan-bo.md` | `#3` — SCR-D4-01 受注登録・引当 | 2 issue con (`#12`/`#13`) |
-| `specs/05-screen-spec/scr-d4-03-xep-hang-va-kiem-chung.md` | `#4` — SCR-D4-03 ピッキング・積込検証 | 2 issue con (`#14`/`#15`); `PREMISE.md` §1 ghi nhận một chỗ sửa luồng ghi lịch sử phát hiện khi break `#14` |
-| `specs/05-screen-spec/scr-d4-05-xac-nhan-giao-hang.md` | `#5` — SCR-D4-05 配送確認（POD） | 2 issue con (`#16`/`#17`); `PREMISE.md` §1 gắn cờ sai lệch RFP về trường `位置情報` ở `#16`, chưa sửa code |
-| `specs/05-screen-spec/scr-d5-01-lap-tuyen-va-cong-bo.md` | `#6` — SCR-D5-01 ルート計画・公開 | 3 issue con (`#18`/`#19`/`#20`); `PREMISE.md` §1 ghi nhận vùng E (`#20`) chưa rõ nguồn dữ liệu, cần thiết kế thêm trước khi code |
+| `specs/05-screen-spec/scr-d1-02-nhap-kiem-pham.md` (gộp phần tạo mới của `SCR-D1-01` 入荷予約管理 — Quản lý lịch hẹn nhập hàng) | `#1` — SCR-D1-02 入荷検品・受入登録 — Nhập kiểm phẩm, nhập hàng | 3 issue con (`#8`/`#9`/`#10`) vì gộp 3 luồng khác mức sẵn sàng thiết kế |
+| `specs/05-screen-spec/scr-d1-03-cach-ly-phan-quyet.md` | `#2` — SCR-D1-03 隔離品一覧・処分判定 — Cách ly và phán quyết | 1 issue con (`#11`) |
+| `specs/05-screen-spec/scr-d4-01-dat-hang-va-phan-bo.md` | `#3` — SCR-D4-01 受注登録・引当 — Đặt hàng và phân bổ | 2 issue con (`#12`/`#13`) |
+| `specs/05-screen-spec/scr-d4-03-xep-hang-va-kiem-chung.md` | `#4` — SCR-D4-03 ピッキング・積込検証 — Xếp hàng và kiểm chứng | 2 issue con (`#14`/`#15`); `PREMISE.md` §1 ghi nhận một chỗ sửa luồng ghi lịch sử phát hiện khi break `#14` |
+| `specs/05-screen-spec/scr-d4-05-xac-nhan-giao-hang.md` | `#5` — SCR-D4-05 配送確認（POD）— Xác nhận giao hàng | 2 issue con (`#16`/`#17`); `PREMISE.md` §1 gắn cờ sai lệch RFP về trường `位置情報` ở `#16`, chưa sửa code |
+| `specs/05-screen-spec/scr-d5-01-lap-tuyen-va-cong-bo.md` | `#6` — SCR-D5-01 ルート計画・公開 — Lập tuyến và công bố | 3 issue con (`#18`/`#19`/`#20`); `PREMISE.md` §1 ghi nhận vùng E (`#20`) chưa rõ nguồn dữ liệu, cần thiết kế thêm trước khi code |
 | `FR-SCH-02` — Giới hạn giờ lái xe (không gắn vào một màn screen spec cụ thể) | `#7` — FR-SCH-02 Giới hạn giờ lái xe | **Ràng buộc đặc thù của đề bài**: tách Epic riêng thay vì gộp vào `#6` (`/routes`) vì đây là khoảng cách ở tầm kiến trúc (đổi schema `route.rule_version`, ràng buộc pháp lý ngoài hệ thống), effort khác hẳn CRUD thường; bị chặn cứng bởi Q&A No.10 (khách chưa xác nhận lại ngưỡng giờ lái xe) — xem `task-breakdown.md` Phần 3 và `progress-report.md` Phần 4 |
-| `PREMISE.md` §1 — `kien-truc-he-thong.md` §6/§7 (giao dịch nguyên tử + chống gửi lại) | Cross-epic `#23` (không gắn epic) | Ảnh hưởng chung 3 màn (`SCR-D1-03`/`SCR-D4-01`/`SCR-D4-03`), không gộp vào một epic để tránh lặp ràng buộc (DRY) |
+| `PREMISE.md` §1 — `kien-truc-he-thong.md` §6/§7 (giao dịch nguyên tử + chống gửi lại) | Cross-epic `#23` (không gắn epic) | Ảnh hưởng chung 3 màn (`SCR-D1-03` 隔離品一覧・処分判定 — Cách ly và phán quyết / `SCR-D4-01` 受注登録・引当 — Đặt hàng và phân bổ / `SCR-D4-03` ピッキング・積込検証 — Xếp hàng và kiểm chứng), không gộp vào một epic để tránh lặp ràng buộc (DRY) |
 | `PREMISE.md` §2 — RBAC thật theo ma trận phân quyền, dùng chung 6 màn cốt lõi | Cross-epic `#22` (không gắn epic) | Dùng chung cả 6 màn, không thuộc riêng epic nào; chặn bởi Q&A No.33/No.34 chưa trả lời |
 | `PREMISE.md` §2 — `ADR-0001` hướng xử lý số lượng tạm giữ (tách khỏi `#8`) | Cross-epic `#24` (không gắn epic) | Tách riêng khỏi `#8` (đã Done) để chỉ cần mở lại `#24` nếu khách chọn hướng khác A, không phải mở lại `#8` |
