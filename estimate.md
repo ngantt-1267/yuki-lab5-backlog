@@ -93,3 +93,9 @@ design) chỉ cho 6 màn cốt lõi đã có thiết kế chi tiết LAB-4. Trư
 này là tín hiệu đáng tin cậy nhất trong bảng: nó cho thấy giá trị thật của việc tách `FR-SCH-02`
 thành epic riêng (quyết định #3) — một ràng buộc kiến trúc từng bị ẩn trong một dòng ước lượng
 rough giờ đã lộ rõ effort thật.
+
+**Tổng gộp 6 màn cốt lõi** (Epic 1–6, không gồm Epic 7 và cross-epic vì không so trực tiếp được):
+LAB-1 = 700 giờ (161.5+79.5+127.5+147.5+62+122) so với LAB-5 = 152 giờ (28+12+20+20+32+40) —
+LAB-5 chỉ còn **~22% con số LAB-1**. Không dùng số LAB-1 này cho bất kỳ phép tính sprint/năng lực
+đội nào ở `progress-report.md`/`PREMISE.md` — các phép tính đó chỉ dùng tổng 240 giờ (60 SWP) của
+chính LAB-5 ở Phần 4 trên, gồm cả Epic 7 và cross-epic mà bảng so sánh này không tính vào.
