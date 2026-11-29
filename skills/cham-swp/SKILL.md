@@ -1,5 +1,13 @@
 # Skill: chấm SWP (Scope × Complexity → SWP)
 
+**SWP = Scope-Weighted Point** — điểm độ lớn công việc của một issue, tính bằng cách tra bảng
+Scope (phạm vi ảnh hưởng: một phần màn / trọn màn / nhiều màn-tầng kiến trúc) nhân với Complexity
+(độ khó nghiệp vụ: CRUD thường / rule nhiều bước / ràng buộc ngoài hệ thống) — giống tinh thần
+"story point" của Scrum (đo **độ lớn** tương đối, không phải giờ làm thật đo trực tiếp), nhưng
+chấm **tất định** theo ma trận cố định + khớp từ khoá, không phải planning poker giữa người với
+người. Giờ ước tính chỉ là một bước quy đổi riêng ở sau (xem mục "Quy đổi giờ"), không phải định
+nghĩa gốc của SWP.
+
 Chấm điểm SWP cho một issue backlog LAB-5 (YUKI SYSTEM), tất định và giải trình được, rồi (tuỳ
 chọn) ghi kết quả lên field NUMBER của GitHub Project.
 

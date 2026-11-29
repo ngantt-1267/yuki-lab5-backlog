@@ -1,5 +1,9 @@
 # Ước lượng effort — LAB-5 backlog YUKI SYSTEM
 
+> **SWP = Scope-Weighted Point** — điểm độ lớn công việc (Scope × Complexity), giống tinh thần
+> "story point" của Scrum, chấm tất định theo ma trận cố định (xem `skills/cham-swp/SKILL.md`).
+> **Không phải** cùng đơn vị với giờ người-ngày của `Effort Estimation.xlsx` LAB-1 — xem mục 5.
+
 ## 1. Báo cáo HTML
 
 Báo cáo đầy đủ (ma trận chấm điểm + chi tiết toàn bộ 24 issue thật trên Project, có đánh dấu
