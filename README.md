@@ -10,7 +10,7 @@ LAB-4 của dự án YUKI SYSTEM.
 
 ## 1 · Tổng quan
 
-- **Phá backlog từ bản LAB-4 nào:** bản thiết kế LAB-4 ở repo `yuki-lab2-prototype` (private).
+- **Phá backlog từ tài liệu LAB-4 nào:** bản thiết kế LAB-4 ở repo `yuki-lab2-prototype` (private).
   Link: https://github.com/ngantt-1267/yuki-lab2-prototype
 - **Phạm vi:** 6 màn cốt lõi LAB-4 + 1 ràng buộc kiến trúc đứng riêng = **7 epic**:
   - `SCR-D1-02` 入荷検品・受入登録 — Nhập kiểm phẩm, nhập hàng
