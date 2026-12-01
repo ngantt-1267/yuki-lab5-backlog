@@ -1,5 +1,10 @@
 # Progress Report — Milestone & Sprint Plan (giả lập)
 
+**Iteration đang chạy trên Project:** Iteration 1 (2026-11-25 → 2026-12-01). Khoảng thời gian giả
+lập của toàn bộ báo cáo: 3 Iteration 7 ngày/kỳ, đã cấu hình sẵn trên field `Iteration` của Project
+— Iteration 1 (2026-11-25→12-01), Iteration 2 (12-02→12-08), Iteration 3 (12-09→12-15). "Hôm nay"
+trong kịch bản giả lập là **2026-11-28** (ngày thứ 4 của Iteration 1).
+
 > **Đổi cấu trúc so với bản trước:** bản đầu nhét toàn bộ 17 issue thật (24 kể cả epic) vào
 > **một** sprint 7 ngày duy nhất ("Iteration 1") — PL phản hồi đúng: khối lượng việc có nhiều
 > phụ thuộc chờ khách trả lời kéo dài nhiều tuần thì không gọn trong 1 sprint ngắn được. Cấu
@@ -88,11 +93,11 @@ dự kiến xong, để Project hiện epic "đóng" đúng lúc: `#2`→S1 · `
 "Hôm nay" trong kịch bản vẫn là **2026-11-28** (ngày thứ 4 của Sprint 1) — không đổi mốc thời
 gian giả lập, chỉ đổi cách chia issue vào Milestone/Sprint.
 
-| Trạng thái | Issue con/cross-epic (17) | SWP | Sprint |
-|---|---|---|---|
-| Done | `#8`,`#9`,`#11`,`#14`,`#18` | 14 | cả 5 đều ở Sprint 1 |
-| In Progress | `#12`,`#16`,`#23` | 11 | cả 3 đều ở Sprint 1 |
-| Todo | `#10`,`#13`,`#15`,`#17`,`#19`,`#20`,`#21`,`#22`,`#24` | 35 | 4 ở Sprint 2 (`#10`,`#13`,`#20`,`#24`), 5 ở Sprint 3 (`#15`,`#17`,`#19`,`#21`,`#22`) |
+| Trạng thái | Số issue | Tổng SWP | Ghi chú | Issue con/cross-epic | Sprint |
+|---|---|---|---|---|---|
+| Done | 5 | 14 | Cả 5 issue đều ở Sprint 1 — đúng nguyên tắc "Sprint 1 chỉ chứa việc không bị chặn" | `#8`,`#9`,`#11`,`#14`,`#18` | Sprint 1 |
+| In Progress | 3 | 11 | Cả 3 issue đều ở Sprint 1, dự kiến xong trước khi đóng sprint | `#12`,`#16`,`#23` | Sprint 1 |
+| Todo | 9 | 35 | Không issue Todo nào nằm ở Sprint 1 — toàn bộ đẩy sang Sprint 2 (4 issue, chờ quyết định nội bộ) hoặc Sprint 3 (5 issue, chặn cứng bởi Q&A khách/ADR chưa viết) | `#10`,`#13`,`#15`,`#17`,`#19`,`#20`,`#21`,`#22`,`#24` | 4 ở Sprint 2 · 5 ở Sprint 3 |
 
 **Điểm đáng chú ý — khớp ngay giữa trạng thái thật và sprint đã xếp, không phải gượng ép cho
 vừa:** toàn bộ 8 issue xếp vào Sprint 1 đều đang **Done hoặc In Progress** (không issue nào

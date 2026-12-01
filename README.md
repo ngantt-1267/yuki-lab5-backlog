@@ -10,8 +10,8 @@ LAB-4 của dự án YUKI SYSTEM.
 
 ## 1 · Tổng quan
 
-- **Phá backlog từ tài liệu LAB-4 nào:** bản thiết kế LAB-4 ở repo `yuki-lab2-prototype` (private).
-  Link: https://github.com/ngantt-1267/yuki-lab2-prototype
+- **Phá backlog từ tài liệu LAB-4 nào:** bản thiết kế LAB-4 ở repo `yuki-lab2-prototype` (private),
+  nộp **11/2026**. Link: https://github.com/ngantt-1267/yuki-lab2-prototype
 - **Phạm vi:** 6 màn cốt lõi LAB-4 + 1 ràng buộc kiến trúc đứng riêng = **7 epic**:
   - `SCR-D1-02` 入荷検品・受入登録 — Nhập kiểm phẩm, nhập hàng
   - `SCR-D1-03` 隔離品一覧・処分判定 — Cách ly và phán quyết
@@ -59,6 +59,7 @@ truy cập cho giảng viên chấm bài; người chấm cần quyền riêng n
 | `task-breakdown.md` | Nguyên tắc chia task, cách dùng epic→issue→sub-issue trên GitHub Project, bảng Spec→Epic→Issue |
 | `estimate.md` | Ước lượng effort (SWP), ma trận Scope×Complexity, bảng tổng theo epic, so sánh với estimate LAB-1 |
 | `progress-report.md` | Báo cáo tiến độ giả lập — 8 Milestone × 3 Sprint, trạng thái, burndown Sprint 1, kế hoạch Sprint 2/3, rủi ro trễ |
+| `AI-report.md` | Báo cáo cách dùng AI — skill/agent đã dùng, cách review output AI, điểm đặc biệt trong cách dùng AI |
 | `bao-cao-cham-swp/index.html` | Báo cáo HTML sinh bởi `skills/cham-swp/` — chấm điểm chi tiết toàn bộ 24 issue thật |
 | `skills/cham-swp/` | Skill chấm SWP tất định (Scope×Complexity→SWP, không gọi LLM) — mã nguồn + ví dụ issue dùng để sinh `estimate.md` và báo cáo HTML |
 
